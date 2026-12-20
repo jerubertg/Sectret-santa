@@ -1,0 +1,41 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Georgia,serif;color:#fff;background:linear-gradient(#050b24,#0d1f4d 60%,#12306b);min-height:100dvh;overflow-x:hidden}
+canvas.snow{position:fixed;inset:0;pointer-events:none}
+.moon{position:fixed;top:6%;right:8%;width:70px;height:70px;border-radius:50%;background:#fffbe6;box-shadow:0 0 60px 20px #fff6c055}
+.village{position:fixed;bottom:0;left:0;right:0;height:18vh;background:linear-gradient(transparent,#e8f1ff);opacity:.9;pointer-events:none}
+.trees{position:fixed;bottom:2vh;left:0;right:0;display:flex;justify-content:space-around;font-size:2.4rem;filter:drop-shadow(0 0 10px #ffd86b);pointer-events:none}
+.sleigh{position:fixed;top:12%;font-size:2.2rem;white-space:nowrap;pointer-events:none}
+.wrap{position:relative;z-index:2;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;padding:26px;border-radius:22px;background:#ffffff1f;backdrop-filter:blur(16px);border:1px solid #ffffff44;box-shadow:0 10px 50px #0008;text-align:center}
+h1{letter-spacing:.15em;margin:.2em 0;font-size:clamp(1.8rem,8vw,3rem)}h2{margin:.2em 0}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #fff5;background:#0a1740cc;color:#fff;font-size:16px}
+button{padding:12px 22px;margin:6px 3px;border:0;border-radius:999px;background:linear-gradient(#e63946,#b3202c);color:#fff;font-size:1rem;cursor:pointer;box-shadow:0 0 18px #e6394688}
+button.ghost{background:#ffffff22;box-shadow:none}.msg{color:#ffd86b;min-height:1.2em;font-size:.9rem}
+.music{position:fixed;top:12px;left:12px;z-index:5;padding:8px 14px}
+.gift{font-size:6rem;cursor:pointer;filter:drop-shadow(0 0 25px #ffd86b)}.name{font-size:2.4rem;color:#ff3b4a;text-shadow:0 0 22px #ff3b4a88}
+.row{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:.9rem;margin:4px 0}.row input{width:55%;margin:0}
+@media(prefers-reduced-motion:reduce){.sleigh,canvas.snow{display:none}}
+.sleigh svg{width:clamp(220px,42vw,340px);display:block}
+.bob{animation:bob 1.6s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:gal .42s ease-in-out infinite alternate}.leg.b{animation-direction:alternate-reverse}
+@keyframes gal{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}
+.pom{transform-box:fill-box;transform-origin:0 100%;animation:sw .8s ease-in-out infinite alternate}
+.beard{transform-box:fill-box;transform-origin:50% 0;animation:sw2 .9s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}@keyframes sw2{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.glow{animation:gl 1s ease-in-out infinite alternate}@keyframes gl{from{opacity:.25}to{opacity:.9}}
+.sp{animation:spk 1.2s linear infinite}@keyframes spk{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(-40px,8px)}}
+@media(prefers-reduced-motion:reduce){.bob,.leg,.pom,.beard,.glow,.sp{animation:none}}
+.aurora{position:fixed;top:0;left:-10%;right:-10%;height:45vh;pointer-events:none;filter:blur(24px);background:radial-gradient(ellipse at 30% 0,#2fe0a066,transparent 60%),radial-gradient(ellipse at 70% 10%,#7f77dd55,transparent 60%);animation:au 9s ease-in-out infinite alternate}
+@keyframes au{from{transform:translateX(-4%) scaleY(.9);opacity:.5}to{transform:translateX(4%) scaleY(1.15);opacity:1}}
+.ss{position:fixed;top:8%;left:70%;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(20deg);animation:ss 9s linear infinite;pointer-events:none}
+.ss.s2{top:20%;left:40%;animation-delay:3.5s}.ss.s3{top:5%;left:20%;animation-delay:6.5s}
+@keyframes ss{0%{opacity:0;transform:translate(0,0) rotate(20deg)}3%{opacity:1}12%{opacity:0;transform:translate(-260px,95px) rotate(20deg)}100%{opacity:0}}
+.trees{animation:tl 2.2s ease-in-out infinite alternate}@keyframes tl{from{filter:drop-shadow(0 0 4px #ffd86b)}to{filter:drop-shadow(0 0 16px #ff8b6b)}}
+h1{text-shadow:0 0 18px #ffd86b88;animation:hg 3s ease-in-out infinite alternate}@keyframes hg{to{text-shadow:0 0 30px #ffd86b}}
+button:not(.ghost):not(.music){position:relative;overflow:hidden}
+button:not(.ghost):not(.music)::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:#ffffff55;transform:skewX(-20deg);animation:sh 3s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-60%}100%{left:130%}}
+.shake{animation:shk .1s linear infinite}@keyframes shk{0%{transform:translateX(-3px) rotate(-3deg)}50%{transform:translateX(3px) rotate(3deg)}}
+.rays{transform-origin:65px 60px;animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.name{animation:np 2s ease-in-out infinite alternate}@keyframes np{to{text-shadow:0 0 40px #ff3b4acc}}
+@media(prefers-reduced-motion:reduce){.aurora,.ss,.trees,h1,.shake,.rays,.name,button::after{animation:none!important}}
