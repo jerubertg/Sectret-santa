@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {motion,useReducedMotion} from 'framer-motion';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
-import {auth,call} from 'firebase.js';import {santaSvg} from 'santa.js';import {initFx,burst,trail} from 'fx.js';import 'styles.css';
+import {auth,call} from 'firebase';import {santaSvg} from 'santa.js';import {initFx,burst,trail} from 'fx.js';import 'styles.css';
 
 function Snow(){const ref=useRef();useEffect(()=>{const c=ref.current,x=c.getContext('2d');let w,h,id,t=0;
  const m=matchMedia('(max-width:700px)').matches;
