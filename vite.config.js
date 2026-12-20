@@ -4,6 +4,9 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
+    ssr: {
+    noExternal: ['firebase'],
+  },
   resolve: {
     alias: {
       'firebase/app': path.resolve(__dirname, 'node_modules/firebase/app/dist/index.esm.js'),
